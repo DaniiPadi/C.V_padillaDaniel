@@ -1,65 +1,132 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import ParticlesBackground from "@/components/ParticlesBackground";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import AboutMe from "@/components/AboutMe";
+import Experience from "@/components/Experience";
+import Skills from "@/components/Skills";
+import Education from "@/components/Education";
+import Certifications from "@/components/Certifications";
+import AdditionalDetails from "@/components/AdditionalDetails";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 export default function Home() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Elegant loading delay to simulate initial bundle hydration and premium entrance
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <AnimatePresence mode="wait">
+        {loading ? (
+          /* Premium Loading Screen */
+          <motion.div
+            key="loader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
+            className="fixed inset-0 z-50 bg-[#030303] flex flex-col items-center justify-center text-white"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {/* Ambient Background Glow */}
+            <div className="absolute w-[300px] h-[300px] bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none" />
+
+            <div className="flex flex-col items-center gap-6 z-10">
+              {/* Logo / Monogram */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="flex items-center gap-2"
+              >
+                <span className="w-3.5 h-3.5 rounded-full bg-indigo-500 animate-pulse" />
+                <h1 className="text-2xl font-black tracking-widest uppercase">
+                  EDPA<span className="text-indigo-400">.</span>
+                </h1>
+              </motion.div>
+
+              {/* Progress bar wrapper */}
+              <div className="w-48 h-[2px] bg-white/10 rounded-full overflow-hidden relative">
+                <motion.div
+                  initial={{ left: "-100%" }}
+                  animate={{ left: "100%" }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 1.5,
+                    ease: "easeInOut",
+                  }}
+                  className="absolute top-0 bottom-0 w-1/2 bg-gradient-to-r from-transparent via-indigo-500 to-transparent"
+                />
+              </div>
+
+              {/* Loading Subtext */}
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.6 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="text-[10px] uppercase font-bold tracking-widest text-gray-400"
+              >
+                Edisson Daniel Padilla Avila
+              </motion.p>
+            </div>
+          </motion.div>
+        ) : (
+          /* Main Application Page */
+          <motion.div
+            key="content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            className="relative min-h-screen flex flex-col"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            {/* Animated interactive particles in the background */}
+            <ParticlesBackground />
+
+            {/* Floating Navigation Header */}
+            <Navbar />
+
+            {/* Content Sections */}
+            <main className="flex-1">
+              {/* SECTION 1 - HERO */}
+              <Hero />
+
+              {/* SECTION 2 - SOBRE MÍ */}
+              <AboutMe />
+
+              {/* SECTION 3 - EXPERIENCIA LABORAL */}
+              <Experience />
+
+              {/* SECTION 4 - HABILIDADES */}
+              <Skills />
+
+              {/* SECTION 5 - EDUCACIÓN */}
+              <Education />
+
+              {/* SECTION 6 - CERTIFICACIONES */}
+              <Certifications />
+
+              {/* SECTIONS 7 & 8 - IDIOMAS & INFORMACIÓN ADICIONAL */}
+              <AdditionalDetails />
+
+              {/* SECTION 9 - CONTACTO */}
+              <Contact />
+            </main>
+
+            {/* SECTION 10 - FOOTER */}
+            <Footer />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
