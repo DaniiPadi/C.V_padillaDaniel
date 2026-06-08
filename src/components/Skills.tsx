@@ -11,8 +11,8 @@ interface SkillItem {
 }
 
 const professionalSkills: SkillItem[] = [
+  { name: "Capacidad de Negociación", level: 92, desc: "Asesoramiento comercial, persuasión y cierre de ventas efectivas." },
   { name: "Atención al Cliente", level: 95, desc: "Experiencia directa en Spa, barbería y bodega." },
-  { name: "Ventas & Negociación", level: 90, desc: "Asesoramiento comercial y cierre de ventas." },
   { name: "Gestión de Inventarios", level: 88, desc: "Organización física e informática de bodegas." },
   { name: "Trabajo en Equipo", level: 95, desc: "Colaboración proactiva y comunicación asertiva." },
   { name: "Organización & Logística", level: 92, desc: "Administración del almacenamiento y despachos." },
